@@ -1,0 +1,95 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTrack | Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard/student.css' %}">
+</head>
+<body>
+    <aside>
+        <h2>CodeTrack</h2>
+        <nav>
+            <ul>
+                <li>Dashboard</li>
+                <li>My Classes</li>
+                <li>Lessons</li>
+                <li>Practice</li>
+                <li>My Progress</li>
+                <li>Leaderboard</li>
+                <li>Profile</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1>Student Dashboard</h1>
+                {% if user.first_name %}
+                    <p>Welcome back, {{ user.first_name }}!</p>
+                {% else %}
+                    <p>Welcome back, {{ user.username }}!</p>
+                {% endif %}
+                <p>Ready to improve your competitive programming skills?</p>
+            </div>
+
+            <div>
+                <p>Username: {{ user.username }}</p>
+                <p>Role: Student</p>
+                <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>My Overview</h2>
+
+            <div>
+                <h3>Enrolled Classes</h3>
+                <p>00</p>
+            </div>
+
+            <div>
+                <h3>Completed Lessons</h3>
+                <p>00</p>
+            </div>
+
+            <div>
+                <h3>Solved Problems</h3>
+                <p>00</p>
+            </div>
+
+            <div>
+                <h3>Learning Progress</h3>
+                <p>00%</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Continue Learning</h2>
+            <p>Continue your competitive programming journey and improve your problem-solving skills.</p>
+        </section>
+
+        <section>
+            <h2>Explore Learning Modules</h2>
+
+            <div>
+                <h3>Basic</h3>
+                <p>Learn programming fundamentals and build a strong foundation.</p>
+            </div>
+
+            <div>
+                <h3>STL</h3>
+                <p>Learn C++ Standard Template Library and its useful components.</p>
+            </div>
+
+            <div>
+                <h3>Basic Algorithms and DS</h3>
+                <p>Explore fundamental algorithms and data structures.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

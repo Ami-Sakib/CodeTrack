@@ -1,0 +1,81 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTrack | Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard/admin.css' %}">
+</head>
+<body>
+    <aside>
+        <h2>CodeTrack</h2>
+        <nav>
+            <ul>
+                <li>Dashboard</li>
+                <li>User Management</li>
+                <li>Instructor Management</li>
+                <li>Class Management</li>
+                <li>Lesson Management</li>
+                <li>Problem Management</li>
+                <li>Profile</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Admin Dashboard</h1>
+
+            {% if user.first_name %}
+                <p>Welcome back, {{ user.first_name }}!</p>
+            {% else %}
+                <p>Welcome back, {{ user.username }}!</p>
+            {% endif %}
+
+            <p>Manage the CodeTrack platform and its users.</p>
+            <p>Username: {{ user.username }}</p>
+            <p>Role: Admin</p>
+
+            <a href="{% url 'logout' %}" class="btn btn-danger">
+                Logout
+            </a>
+        </header>
+
+        <section>
+            <h2>Platform Overview</h2>
+            <div><h3>Total Users</h3><p>00</p></div>
+            <div><h3>Instructors</h3><p>00</p></div>
+            <div><h3>Students</h3><p>00</p></div>
+            <div><h3>Total Classes</h3><p>00</p></div>
+        </section>
+
+        <section>
+            <h2>Platform Management</h2>
+
+            <div>
+                <h3>User Management</h3>
+                <p>View and manage registered users.</p>
+                <a href="/admin/accounts/user/">Manage Users</a>
+            </div>
+
+            <div>
+                <h3>Instructor Management</h3>
+                <p>Assign Instructor roles to registered users.</p>
+                <a href="/admin/accounts/user/">Manage Instructors</a>
+            </div>
+
+            <div>
+                <h3>Class Management</h3>
+                <p>Manage learning classes.</p>
+            </div>
+
+            <div>
+                <h3>Platform Monitoring</h3>
+                <p>Monitor platform activities and content.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

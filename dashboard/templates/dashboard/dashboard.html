@@ -5,17 +5,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>CodeTrack | Dashboard</title>
-
     <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
 </head>
-
 <body>
-
     <aside>
         <h2>CodeTrack</h2>
-
         <nav>
             <ul>
                 <li>Dashboard</li>
@@ -30,39 +25,95 @@
     </aside>
 
     <main>
-
-        <!-- Header -->
         <header>
             <h1>Dashboard</h1>
-            <p>Welcome back! Ready to improve your coding skills?</p>
+
+            {% if user.first_name %}
+                <p>Welcome back, {{ user.first_name }}! Ready to improve your coding skills?</p>
+            {% else %}
+                <p>Welcome back, {{ user.username }}! Ready to improve your coding skills?</p>
+            {% endif %}
+
+            <p>
+                Username: {{ user.username }}
+            </p>
+
+            <p>
+                Role:
+                {% if user.is_superuser or user.is_staff %}
+                    Admin
+                {% else %}
+                    {{ user.get_role_display }}
+                {% endif %}
+            </p>
+
+            <a href="{% url 'logout' %}" class="btn btn-danger">
+                Logout
+            </a>
         </header>
 
-        <!-- Summary Cards -->
+        {% if user.is_superuser or user.is_staff %}
+
+            <section>
+                <h2>Admin Panel</h2>
+                <p>Manage users and assign Instructor roles.</p>
+                <a href="/admin/">Manage Users</a>
+            </section>
+
+        {% elif user.role == 'INSTRUCTOR' %}
+
+            <section>
+                <h2>Instructor Dashboard</h2>
+                <p>Welcome to your Instructor workspace.</p>
+
+                <div>
+                    <h3>Create Classes</h3>
+                    <p>Create and manage learning classes.</p>
+                </div>
+
+                <div>
+                    <h3>Manage Lessons</h3>
+                    <p>Create lessons and upload learning materials.</p>
+                </div>
+
+                <div>
+                    <h3>Practice Problems</h3>
+                    <p>Add and manage practice problems.</p>
+                </div>
+            </section>
+
+        {% else %}
+
+            <section>
+                <h2>Student Dashboard</h2>
+                <p>Continue your competitive programming journey.</p>
+
+                <div>
+                    <h3>My Classes</h3>
+                    <p>Explore your learning classes.</p>
+                </div>
+
+                <div>
+                    <h3>Practice Problems</h3>
+                    <p>Solve problems and improve your skills.</p>
+                </div>
+
+                <div>
+                    <h3>My Progress</h3>
+                    <p>Track your learning progress.</p>
+                </div>
+            </section>
+
+        {% endif %}
+
         <section>
             <h2>Overview</h2>
-
-            <div>
-                <h3>Classes</h3>
-                <p>08</p>
-            </div>
-
-            <div>
-                <h3>Modules</h3>
-                <p>24</p>
-            </div>
-
-            <div>
-                <h3>Solved Problems</h3>
-                <p>156</p>
-            </div>
-
-            <div>
-                <h3>Progress</h3>
-                <p>68%</p>
-            </div>
+            <div><h3>Classes</h3><p>08</p></div>
+            <div><h3>Modules</h3><p>24</p></div>
+            <div><h3>Solved Problems</h3><p>156</p></div>
+            <div><h3>Progress</h3><p>68%</p></div>
         </section>
 
-        <!-- Continue Learning -->
         <section>
             <h2>Continue Learning</h2>
             <p>Continue your competitive programming journey.</p>
@@ -70,24 +121,10 @@
 
         <section>
             <h2>Explore Classes</h2>
-
-            <div>
-                <h3>Basic</h3>
-                <p>Learn programming fundamentals.</p>
-            </div>
-
-            <div>
-                <h3>STL</h3>
-                <p>Learn C++ Standard Template Library.</p>
-            </div>
-
-            <div>
-                <h3>Basic Algorithms and DS</h3>
-                <p>Learn algorithms and data structures.</p>
-            </div>
+            <div><h3>Basic</h3><p>Learn programming fundamentals.</p></div>
+            <div><h3>STL</h3><p>Learn C++ Standard Template Library.</p></div>
+            <div><h3>Basic Algorithms and DS</h3><p>Learn algorithms and data structures.</p></div>
         </section>
-
     </main>
-
 </body>
 </html>

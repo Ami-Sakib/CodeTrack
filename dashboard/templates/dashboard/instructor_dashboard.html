@@ -1,0 +1,79 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTrack | Instructor Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard/instructor.css' %}">
+</head>
+<body>
+    <aside>
+        <h2>CodeTrack</h2>
+        <nav>
+            <ul>
+                <li>Dashboard</li>
+                <li>My Classes</li>
+                <li>Create Class</li>
+                <li>Manage Lessons</li>
+                <li>Learning Materials</li>
+                <li>Practice Problems</li>
+                <li>Profile</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Instructor Dashboard</h1>
+
+            {% if user.first_name %}
+                <p>Welcome back, {{ user.first_name }}!</p>
+            {% else %}
+                <p>Welcome back, {{ user.username }}!</p>
+            {% endif %}
+
+            <p>Manage your classes and help students improve their programming skills.</p>
+            <p>Username: {{ user.username }}</p>
+            <p>Role: Instructor</p>
+
+            <a href="{% url 'logout' %}" class="btn btn-danger">
+                Logout
+            </a>
+        </header>
+
+        <section>
+            <h2>Instructor Overview</h2>
+            <div><h3>My Classes</h3><p>00</p></div>
+            <div><h3>Total Lessons</h3><p>00</p></div>
+            <div><h3>Learning Materials</h3><p>00</p></div>
+            <div><h3>Practice Problems</h3><p>00</p></div>
+        </section>
+
+        <section>
+            <h2>Class Management</h2>
+
+            <div>
+                <h3>Create Classes</h3>
+                <p>Create and organize your learning classes.</p>
+            </div>
+
+            <div>
+                <h3>Manage Lessons</h3>
+                <p>Add, edit and organize topic-wise lessons.</p>
+            </div>
+
+            <div>
+                <h3>Upload Materials</h3>
+                <p>Provide notes, resources and learning materials.</p>
+            </div>
+
+            <div>
+                <h3>Manage Practice Problems</h3>
+                <p>Add problems for students to practice.</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
