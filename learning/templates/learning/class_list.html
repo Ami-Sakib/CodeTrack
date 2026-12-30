@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ module.get_name_display }} | CodeTrack</title>
+</head>
+<body>
+
+    <h1>{{ module.get_name_display }}</h1>
+    <p>{{ module.description }}</p>
+
+    <h2>Available Classes</h2>
+
+    {% for learning_class in classes %}
+        <div>
+            <h3>{{ learning_class.title }}</h3>
+            <p>{{ learning_class.description }}</p>
+            <p>Instructor: {{ learning_class.instructor.username }}</p>
+        </div>
+    {% empty %}
+        <p>No classes available in this module yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'module_list' %}">Back to Modules</a>
+
+</body>
+</html>

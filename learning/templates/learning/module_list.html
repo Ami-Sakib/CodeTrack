@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Modules | CodeTrack</title>
+</head>
+<body>
+
+    <h1>Explore Learning Modules</h1>
+    <p>Choose a module to start learning.</p>
+
+    {% for module in modules %}
+        <div>
+            <h2>{{ module.get_name_display }}</h2>
+            <p>{{ module.description }}</p>
+            <a href="{% url 'class_list' module.id %}">Explore Classes</a>
+        </div>
+    {% empty %}
+        <p>No learning modules available yet.</p>
+    {% endfor %}
+
+</body>
+</html>
