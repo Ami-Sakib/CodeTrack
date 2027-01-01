@@ -1,0 +1,97 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ learning_class.title }} | CodeTrack</title>
+    <link rel="stylesheet" href="{% static 'learning/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        {% if video_url %}
+            <div class="video-container">
+                <iframe
+                    src="{{ video_url }}"
+                    title="{{ learning_class.title }}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        {% endif %}
+
+        <div class="class-title">
+            <h1>{{ learning_class.title }}</h1>
+        </div>
+
+        <div class="detail-section">
+            <h2>Class Details</h2>
+            <p><strong>Module:</strong> {{ learning_class.module.get_name_display }}</p>
+            <p><strong>Instructor:</strong> {{ learning_class.instructor.username }}</p>
+            <p><strong>Description:</strong> {{ learning_class.description }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h2>Discussed Topics</h2>
+
+            {% for lesson in lessons %}
+                <div class="topic-item">
+                    <h3>{{ lesson.title }}</h3>
+                    <p>{{ lesson.content }}</p>
+
+                    {% for material in lesson.materials.all %}
+                        <div class="card">
+                            <h3>{{ material.title }}</h3>
+
+                            {% if material.material_type == 'LINK' and material.external_url %}
+                                <a href="{{ material.external_url }}" target="_blank" class="btn">Open Material</a>
+                            {% elif material.file %}
+                                <a href="{{ material.file.url }}" target="_blank" class="btn">View File</a>
+                            {% elif material.notes_content %}
+                                <p>{{ material.notes_content }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% empty %}
+                <p class="empty-message">No topics added yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="detail-section">
+            <h2>Discussed Problems</h2>
+
+            {% for problem in discussed_problems %}
+                <a href="{{ problem.problem_url }}" target="_blank" class="problem-link">
+                    {{ problem.problem_url }}
+                </a>
+            {% empty %}
+                <p class="empty-message">No discussed problems added yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="detail-section">
+            <h2>More Practice Problems</h2>
+
+            {% for problem in more_practice_problems %}
+                <a href="{{ problem.problem_url }}" target="_blank" class="problem-link">
+                    {{ problem.problem_url }}
+                </a>
+            {% empty %}
+                <p class="empty-message">No additional practice problems added yet.</p>
+            {% endfor %}
+        </div>
+
+        <a href="{% url 'class_list' learning_class.module.id %}" class="back-link">
+            ← Back to Classes
+        </a>
+
+    </div>
+
+</body>
+</html>

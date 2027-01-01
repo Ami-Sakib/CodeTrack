@@ -13,10 +13,10 @@
         <h2>CodeTrack</h2>
         <nav>
             <ul>
-                <li>Dashboard</li>
-                <li>My Classes</li>
-                <li>Lessons</li>
-                <li>Practice</li>
+                <li><a href="{% url 'dashboard_home' %}">Dashboard</a></li>
+                <li><a href="{% url 'module_list' %}">My Classes</a></li>
+                <li><a href="{% url 'module_list' %}">Lessons</a></li>
+                <li><a href="{% url 'module_list' %}">Practice</a></li>
                 <li>My Progress</li>
                 <li>Leaderboard</li>
                 <li>Profile</li>
@@ -70,6 +70,7 @@
         <section>
             <h2>Continue Learning</h2>
             <p>Continue your competitive programming journey and improve your problem-solving skills.</p>
+            <a href="{% url 'module_list' %}">Explore Classes</a>
         </section>
 
         <section>

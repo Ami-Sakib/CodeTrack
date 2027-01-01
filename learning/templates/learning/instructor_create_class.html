@@ -1,0 +1,63 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Class | CodeTrack</title>
+    <link rel="stylesheet" href="{% static 'learning/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="page-header">
+            <h1>Create New Class</h1>
+            <p>Add a new competitive programming class for students.</p>
+        </div>
+
+        <div class="detail-section">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="empty-message">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn">
+                    Create Class
+                </button>
+
+                <a href="{% url 'instructor_my_classes' %}" class="back-link">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+        <a href="{% url 'dashboard_home' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

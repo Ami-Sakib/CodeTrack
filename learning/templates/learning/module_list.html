@@ -1,25 +1,46 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learning Modules | CodeTrack</title>
+    <link rel="stylesheet" href="{% static 'learning/style.css' %}">
 </head>
 <body>
 
-    <h1>Explore Learning Modules</h1>
-    <p>Choose a module to start learning.</p>
+    <div class="container">
 
-    {% for module in modules %}
-        <div>
-            <h2>{{ module.get_name_display }}</h2>
-            <p>{{ module.description }}</p>
-            <a href="{% url 'class_list' module.id %}">Explore Classes</a>
+        <div class="page-header">
+            <h1>Explore Learning Modules</h1>
+            <p>Choose a learning module and start your competitive programming journey.</p>
         </div>
-    {% empty %}
-        <p>No learning modules available yet.</p>
-    {% endfor %}
+
+        <h2 class="section-title">Available Modules</h2>
+
+        <div class="card-grid">
+
+            {% for module in modules %}
+                <div class="card">
+                    <h2>{{ module.get_name_display }}</h2>
+                    <p>{{ module.description }}</p>
+                    <a href="{% url 'class_list' module.id %}" class="btn">
+                        Explore Classes
+                    </a>
+                </div>
+            {% empty %}
+                <p class="empty-message">No learning modules available yet.</p>
+            {% endfor %}
+
+        </div>
+
+        <a href="{% url 'dashboard_home' %}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
 
 </body>
 </html>

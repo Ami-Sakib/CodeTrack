@@ -42,6 +42,8 @@ class Class(models.Model):
         related_name='created_classes'
     )
 
+    video_url = models.URLField(blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)

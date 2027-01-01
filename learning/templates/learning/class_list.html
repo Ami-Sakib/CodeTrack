@@ -1,29 +1,54 @@
 
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ module.get_name_display }} | CodeTrack</title>
+    <link rel="stylesheet" href="{% static 'learning/style.css' %}">
 </head>
 <body>
 
-    <h1>{{ module.get_name_display }}</h1>
-    <p>{{ module.description }}</p>
+    <div class="container">
 
-    <h2>Available Classes</h2>
-
-    {% for learning_class in classes %}
-        <div>
-            <h3>{{ learning_class.title }}</h3>
-            <p>{{ learning_class.description }}</p>
-            <p>Instructor: {{ learning_class.instructor.username }}</p>
+        <div class="page-header">
+            <h1>{{ module.get_name_display }}</h1>
+            <p>{{ module.description }}</p>
         </div>
-    {% empty %}
-        <p>No classes available in this module yet.</p>
-    {% endfor %}
 
-    <a href="{% url 'module_list' %}">Back to Modules</a>
+        <h2 class="section-title">Available Classes</h2>
+
+        <div class="card-grid">
+
+            {% for learning_class in classes %}
+                <div class="card">
+                    <h2>{{ learning_class.title }}</h2>
+
+                    <p>{{ learning_class.description }}</p>
+
+                    <p>
+                        Instructor: {{ learning_class.instructor.username }}
+                    </p>
+
+                    <a href="{% url 'class_detail' learning_class.id %}" class="btn">
+                        View Class Details
+                    </a>
+                </div>
+            {% empty %}
+                <p class="empty-message">
+                    No classes available in this module yet.
+                </p>
+            {% endfor %}
+
+        </div>
+
+        <a href="{% url 'module_list' %}" class="back-link">
+            ← Back to Modules
+        </a>
+
+    </div>
 
 </body>
 </html>
